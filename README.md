@@ -1,14 +1,17 @@
 # Lock Screen Mirror
 
-A JavaFX application that creates a lock screen overlay with a live front-camera feed displayed in a circular shape.
+A JavaFX application that creates a mobile-style lock screen overlay with a live front-camera feed displayed in a circular shape, featuring authentic mobile UI elements.
 
 ## Features
 
-- **Full-screen lock screen overlay** - Covers the entire screen with a beautiful gradient background
-- **Live camera feed** - Shows front-facing camera in a circular, mirror-style view
-- **Real-time clock** - Displays current time and date
-- **Smooth animations** - Professional-looking UI with hover effects
-- **Easy unlock** - Click "Slide to Unlock" button to exit
+- **📱 Mobile-Style Interface** - Authentic Android/iOS lock screen design
+- **📋 Status Bar** - Top status bar with time, signal, WiFi, and battery indicators  
+- **📸 Live Camera Feed** - Front-facing camera in a circular, mirror-style view with enhanced styling
+- **🕐 Real-Time Clock** - Large, thin typography for time display with date
+- **🔔 Notification Preview** - Realistic notification card with app info
+- **⚡ Quick Controls** - Bottom quick access buttons for flashlight and camera
+- **🎨 Modern Design** - Dark theme with subtle gradients and glass morphism effects
+- **🔓 Swipe to Unlock** - Mobile-style unlock indicator with home bar
 
 ## Requirements
 
@@ -28,19 +31,54 @@ A JavaFX application that creates a lock screen overlay with a live front-camera
 ./gradlew run
 ```
 
+### Quick Start Scripts
+
+**Windows:**
+```bash
+run.bat
+```
+
+**Linux/Mac:**
+```bash
+./run.sh
+```
+
 ### Using IDE
 
 1. Import the project in IntelliJ IDEA or Eclipse
 2. Make sure JavaFX is configured
 3. Run the `LockScreenMirror.main()` method
 
+## Mobile-Style UI Elements
+
+### Status Bar
+- **Time Display** - Current time in top-left
+- **System Indicators** - Signal strength, WiFi, and battery status
+- **Authentic Mobile Layout** - Matches real mobile device status bars
+
+### Main Interface
+- **Circular Camera View** - 240px circular mirror with subtle border and glow effects
+- **Large Time Display** - Ultra-thin font weight for modern mobile appearance
+- **Date Display** - Clean secondary text below main time
+
+### Notification Area
+- **Preview Card** - Glassmorphism notification card with app icon and text
+- **Realistic Content** - Shows app name, timestamp, and notification message
+- **Proper Spacing** - Mobile-optimized padding and margins
+
+### Quick Controls
+- **Bottom Shortcuts** - Flashlight and camera quick access
+- **Circular Icons** - Touch-friendly circular button design
+- **Hover Effects** - Interactive feedback for better UX
+
 ## Project Structure
 
 ```
 src/main/java/org/example/
 ├── Main.java              # Entry point
-├── LockScreenMirror.java  # Main JavaFX application
-└── CameraView.java        # Camera handling and circular display
+├── LockScreenMirror.java  # Main JavaFX application with mobile UI
+├── CameraView.java        # Enhanced camera handling
+└── LockScreenConfig.java  # Configuration constants
 ```
 
 ## Key Components

@@ -3,7 +3,7 @@ package org.example;
 public class LockScreenConfig {
 
     // Camera Settings
-    public static final int CAMERA_SIZE = 200;
+    public static final int CAMERA_SIZE = 240;
     public static final int CAMERA_FPS = 30;
     public static final boolean MIRROR_EFFECT = true;
 

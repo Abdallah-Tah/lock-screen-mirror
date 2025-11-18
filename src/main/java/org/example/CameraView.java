@@ -22,10 +22,33 @@ public class CameraView {
     private Thread cameraThread;
     private final AtomicBoolean running = new AtomicBoolean(false);
 
-    private static final int CAMERA_SIZE = 200; // Diameter of the circular camera view
+    private static final int CAMERA_SIZE = 240; // Diameter of the circular camera view
 
     public CameraView() {
         initializeUI();
+    }
+
+    public void initializeCamera() {
+        // Setup camera without starting it
+        try {
+            webcam = Webcam.getDefault();
+            if (webcam == null) {
+                System.err.println("No webcam found!");
+                setPlaceholderImage();
+                return;
+            }
+
+            // Set camera resolution
+            Dimension[] sizes = webcam.getViewSizes();
+            Dimension optimalSize = findOptimalSize(sizes);
+            webcam.setViewSize(optimalSize);
+
+            // Don't open yet - wait for user interaction
+            setPlaceholderImage();
+        } catch (Exception e) {
+            System.err.println("Error initializing camera: " + e.getMessage());
+            setPlaceholderImage();
+        }
     }
 
     private void initializeUI() {
@@ -46,39 +69,32 @@ public class CameraView {
 
         cameraPane.getChildren().add(cameraImageView);
 
-        // Add a subtle border
+        // Add a subtle border with mobile-style glow
         Circle border = new Circle(CAMERA_SIZE / 2.0);
         border.setFill(Color.TRANSPARENT);
-        border.setStroke(Color.color(1, 1, 1, 0.3));
-        border.setStrokeWidth(2);
+        border.setStroke(Color.color(1, 1, 1, 0.2));
+        border.setStrokeWidth(1.5);
         cameraPane.getChildren().add(border);
+
+        // Add inner shadow effect
+        Circle innerShadow = new Circle(CAMERA_SIZE / 2.0 - 3);
+        innerShadow.setFill(Color.TRANSPARENT);
+        innerShadow.setStroke(Color.color(0, 0, 0, 0.1));
+        innerShadow.setStrokeWidth(1);
+        cameraPane.getChildren().add(innerShadow);
     }
 
     public void startCamera() {
-        if (running.get()) {
+        if (running.get() || webcam == null) {
             return;
         }
 
         try {
-            // Get the default (usually front-facing) webcam
-            webcam = Webcam.getDefault();
-
-            if (webcam == null) {
-                System.err.println("No webcam found!");
-                setPlaceholderImage();
-                return;
+            if (!webcam.isOpen()) {
+                webcam.open();
             }
-
-            // Set camera resolution
-            Dimension[] sizes = webcam.getViewSizes();
-            Dimension optimalSize = findOptimalSize(sizes);
-            webcam.setViewSize(optimalSize);
-
-            webcam.open();
             running.set(true);
-
             startCameraThread();
-
         } catch (Exception e) {
             System.err.println("Error starting camera: " + e.getMessage());
             setPlaceholderImage();
@@ -171,13 +187,13 @@ public class CameraView {
             BufferedImage placeholder = new BufferedImage(CAMERA_SIZE, CAMERA_SIZE, BufferedImage.TYPE_INT_RGB);
             Graphics2D g2d = placeholder.createGraphics();
 
-            // Fill with dark background
-            g2d.setColor(new java.awt.Color(50, 50, 70));
+            // Fill with dark mobile-style background
+            g2d.setColor(new java.awt.Color(25, 25, 35));
             g2d.fillRect(0, 0, CAMERA_SIZE, CAMERA_SIZE);
 
-            // Draw camera icon representation
-            g2d.setColor(java.awt.Color.WHITE);
-            g2d.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
+            // Draw modern camera icon
+            g2d.setColor(new java.awt.Color(120, 120, 140));
+            g2d.setFont(new java.awt.Font("System", java.awt.Font.PLAIN, 32));
             FontMetrics fm = g2d.getFontMetrics();
             String text = "📷";
             int textX = (CAMERA_SIZE - fm.stringWidth(text)) / 2;
