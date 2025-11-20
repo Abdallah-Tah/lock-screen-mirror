@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gradlew.bat:*)",
+      "Bash(./gradlew:*)",
+      "Bash(adb devices:*)",
+      "Bash(\"c:/Users/amohamed/AppData/Local/Android/Sdk/platform-tools/adb.exe\" devices)",
+      "Bash(\"c:/Users/amohamed/AppData/Local/Android/Sdk/platform-tools/adb.exe\" install:*)",
+      "Bash(\"c:/Users/amohamed/AppData/Local/Android/Sdk/platform-tools/adb.exe\" shell am start -n com.example.lockscreenmirror/com.example.lockscreenmirror.MainActivity)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

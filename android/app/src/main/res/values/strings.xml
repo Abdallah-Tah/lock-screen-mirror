@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lock Screen Mirror</string>
+    <string name="camera_permission_required">Camera permission is required</string>
+    <string name="overlay_permission_required">Overlay permission is required</string>
+    <string name="service_running">Lock screen mirror is active</string>
+</resources>
